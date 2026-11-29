@@ -1,4 +1,4 @@
-# BCRA Exchange-Rate Pipeline: incremental Medallion on Databricks
+## BCRA Exchange-Rate Pipeline: incremental Medallion on Databricks
 
 **Business question.** A company that buys in US dollars and sells in pesos needs to see how the peso cost of one dollar moved month by month, and which days had sharp jumps. Doing it by hand means opening the central bank site and copying numbers into a spreadsheet. This project automates that: it pulls the official quotes from the BCRA public API (the Argentine central bank), validates and stores them, and keeps a monthly summary up to date by itself.
 
@@ -86,7 +86,7 @@ Databricks Job `bcra_fx_medallion_pipeline`, four tasks in sequence:
 - **The rejection rules have never fired on real data** (0 rejected), so tests 3 and 4 cannot fail with the current data.
 - The reconciliation test assumes a rejected day does not also appear as a valid day in another file.
 - This is the **official BCRA quote for the dollar**, not necessarily the rate any given company used for an invoice. It does not forecast anything.
-- **The scheduled run has not been observed yet.** All job runs so far were started manually.
+- **Scheduled runs: verified by status only.** In Jobs & Pipelines → Runs, the job launched "By scheduler" on 27 Nov and 28 Nov 2026 at 21:00 (Buenos Aires) and both runs show *Succeeded* (about 1.5 minutes each). I checked the run status, not the rows each run loaded, and I did not review earlier scheduled runs. All runs before 27 Nov were started manually.
 
 ## What I would do next
 
